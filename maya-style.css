@@ -1,0 +1,291 @@
+:root {
+  --bg: #fffaf6;
+  --ink: #2b2b2b;
+  --ink-soft: #555;
+  --accent: #ffb347;
+  --card: #ffffff;
+  --ring: rgba(0,0,0,0.06);
+  --radius: 16px;
+}
+
+/* Navigation Bar */
+.navbar {
+  background-color: #ffb347;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #2b2b2b;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links li a:hover {
+  background: #fff3e3;
+  color: #000;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(1000px 700px at 10% -10%, #fff3e3 0, transparent 40%), var(--bg);
+  line-height: 1.6;
+}
+
+header {
+  padding: 1.5rem 1rem 1rem; 
+  text-align: center;
+}
+
+.wrap {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 1rem 1rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0.25rem 0 0.5rem;
+}
+
+/* Home page single box */
+.home-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px var(--ring);
+  padding: 1.5rem;
+  border: 1px solid #f2e7da;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.home-grid img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px var(--ring);
+}
+
+@media (min-width: 800px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr); /* side by side on desktop */
+  }
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile: 1 column */
+  gap: 1rem;
+}
+
+@media (min-width: 800px) {
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr); /* desktop: 2 columns */
+  }
+}
+
+.about-grid section {
+  display: flex;
+  flex-direction: column; /* keeps text above, image below */
+}
+
+.about-grid section img {
+  width: 100%;           
+  height: auto;
+  border-radius: 10px;
+  margin-top: 1rem;
+  object-fit: cover;     
+  flex-shrink: 0;        
+}
+
+section {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px var(--ring);
+  padding: 1.25rem;
+  border: 1px solid #f2e7da;
+}
+
+h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  font-size: 1.35rem;
+  margin-top: 0;
+}
+
+ul { padding-left: 1.15rem; margin: 1rem 0 0; }
+
+.chips {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; margin-bottom: 1rem;
+}
+
+.chip {
+  background: #fff3e3;
+  border: 1px solid #ffe2bf;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+section ul {
+  margin-bottom: 1.5rem; 
+}
+
+.card-top {
+  display: grid; gap: 1rem; align-items: center;
+  grid-template-columns: 110px 1fr;
+}
+
+.avatar {
+  width: 250px; height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 6px 18px var(--ring);
+  background: #ffe9cc;
+  align-self: center;
+}
+
+
+/* Daily Life page specific grid */
+.daily-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile default */
+  gap: 1rem;
+}
+
+@media (min-width: 800px) {
+  .daily-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns across */
+    align-items: stretch; 
+  }
+}
+
+/* Ensure each card (section) stretches fully */
+.daily-grid section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  height: 100%;
+}
+
+.daily-grid section img {
+  width: 100%;          
+  border-radius: 12px;
+  margin-top: 0rem;
+  object-fit: cover;    
+  flex-shrink: 0;       
+}
+
+/* Gallery Grid */
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr; /* mobile default: 1 column */
+    gap: 15px;
+    justify-items: center;
+}
+
+.gallery figure {
+    width: 100%; 
+    background-color: #fff;
+    padding: 5px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    object-fit: cover;    
+    flex-shrink: 0;  
+}
+
+figcaption {
+    margin-top: 5px;
+    font-size: 1em;
+    font-style: italic;
+}
+
+/* gallery tablet view */
+@media (min-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    }
+}
+
+/* gallery desktop view */
+@media (min-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    }
+}
+
+.info-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem; 
+}
+
+
+@media (min-width: 900px) {
+  .info-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .info-container .home-box {
+    flex: 1;             
+    margin: 0 1rem;  
+    display: flex;
+    flex-direction: column;   
+  }  
+}
+
+/* Shelter logo size */
+.sgh-logo {
+  max-width: 200px;  
+  height: auto;
+  display: block;
+  margin: 0;
+}
+
+/* Author headshot size */
+.author-headshot {
+  max-width: 160px;   
+  height: auto;
+  border-radius: 50%; 
+  display: block;
+  margin: 0;
+}
+
+footer {
+  text-align: center; color: var(--ink-soft);
+  padding: 2rem 1rem 3rem;
+  font-size: 0.95rem;
+}
+
+.heart { color: #e25555; }
+.emoji { font-size: 1.15em; }
+.note { color: var(--ink-soft); font-size: 0.95rem; margin-top: .25rem; }
+.highlight { background: linear-gradient(180deg, transparent 60%, #fff0d6 0);}
